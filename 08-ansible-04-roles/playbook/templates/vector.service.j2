@@ -1,0 +1,20 @@
+
+[Unit]
+Description=Vector observability data pipeline
+Documentation=https://vector.dev/docs/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=vector
+Group=vector
+ExecStart=/usr/local/bin/vector --config {{ vector_config_dir }}/vector.toml
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+WorkingDirectory={{ vector_data_dir }}
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

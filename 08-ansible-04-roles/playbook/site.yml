@@ -1,0 +1,21 @@
+---
+- name: Install and configure ClickHouse
+  hosts: clickhouse
+  become: true
+  become_method: ansible.builtin.su
+
+  roles:
+    - role: clickhouse
+
+- name: Install and configure Vector
+  hosts: vector
+
+  roles:
+    - role: vector
+
+- name: Install and configure LightHouse
+  hosts: lighthouse
+  tags:
+    - lighthouse
+  roles:
+    - lighthouse

@@ -1,0 +1,6 @@
+---
+lighthouse_archive_url: "https://github.com/VKCOM/lighthouse/archive/refs/heads/master.tar.gz"
+lighthouse_archive_path: "/tmp/lighthouse-master.tar.gz"
+
+lighthouse_install_dir: "/usr/share/nginx/html/lighthouse"
+lighthouse_nginx_port: 80
