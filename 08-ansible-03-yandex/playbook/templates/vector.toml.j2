@@ -1,0 +1,19 @@
+
+# Vector configuration
+
+data_dir = "{{ vector_data_dir }}"
+
+# Source: generate demo logs
+[sources.demo_logs]
+type = "demo_logs"
+format = "apache_common"
+interval = {{ vector_log_interval }}
+
+# Sink: output logs to console
+[sinks.console]
+type = "console"
+inputs = ["demo_logs"]
+target = "stdout"
+
+[sinks.console.encoding]
+codec = "json"
